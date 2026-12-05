@@ -1,0 +1,53 @@
+services:
+  tagr:
+    image: ghcr.io/suitux/tagr:1.19.0
+    container_name: tagr
+    restart: unless-stopped
+    # The entrypoint starts as root to fix /data ownership, then drops to
+    # PUID/PGID; the music folder itself is never chowned.
+    security_opt:
+      - no-new-privileges:true
+    environment:
+      PUID: ${PUID:-1000}
+      PGID: ${PGID:-1000}
+      TZ: ${TZ:-UTC}
+      NODE_ENV: production
+      DATABASE_URL: file:/data/tagr.db
+      AUTH_URL: ${AUTH_URL:?set AUTH_URL to the public https URL}
+      AUTH_USER: ${AUTH_USER:?set AUTH_USER}
+      AUTH_PASSWORD: ${AUTH_PASSWORD:?set AUTH_PASSWORD}
+      AUTH_SECRET: ${AUTH_SECRET:?set AUTH_SECRET}
+      # Scan only the mounted folder. Deleted songs then move to
+      # /music/inbox/__tagr_trash__ on the same bind mount, not into the
+      # container's own filesystem.
+      MUSIC_FOLDERS: /music/inbox
+      # No daily anonymous usage report, and no npm update check at startup.
+      TAGR_INSIGHTS: "false"
+      NPM_CONFIG_UPDATE_NOTIFIER: "false"
+    volumes:
+      - data:/data
+      - ${INBOX_DIR:-./inbox}:/music/inbox
+    networks:
+      traefik-net:
+        aliases:
+          - tagr
+    labels:
+      - wud.tag.include=^\d+\.\d+\.\d+$$
+    healthcheck:
+      test: ["CMD", "wget", "-q", "--spider", "http://127.0.0.1:3000/login"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 1m
+    logging:
+      driver: json-file
+      options:
+        max-size: 10m
+        max-file: "3"
+
+volumes:
+  data:
+
+networks:
+  traefik-net:
+    external: true

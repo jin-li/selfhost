@@ -1,0 +1,47 @@
+services:
+  copyparty:
+    image: copyparty/ac:1.20.28
+    container_name: copyparty
+    restart: unless-stopped
+    user: "${PUID:-1000}:${PGID:-1000}"
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    environment:
+      TZ: ${TZ:-UTC}
+      # Keep copyparty's own state (sessions, salts) in the state volume
+      # rather than in the read-only configuration directory.
+      XDG_CONFIG_HOME: /state
+      PYTHONUNBUFFERED: "1"
+    volumes:
+      - ./cfg:/cfg:ro
+      - state:/state
+      - ${INBOX_DIR:-./inbox}:/w/inbox
+      - ${LIBRARY_DIR:-./library}:/w/library
+    networks:
+      traefik-net:
+        aliases:
+          - copyparty
+    labels:
+      - wud.tag.include=^\d+\.\d+\.\d+$$
+    stop_grace_period: 15s
+    healthcheck:
+      # The /._ suffix keeps health probes out of the request log.
+      test: ["CMD-SHELL", "wget --spider -q 'http://127.0.0.1:3923/?reset=/._' || exit 1"]
+      interval: 1m
+      timeout: 5s
+      retries: 5
+      start_period: 1m
+    logging:
+      driver: json-file
+      options:
+        max-size: 10m
+        max-file: "3"
+
+volumes:
+  state:
+
+networks:
+  traefik-net:
+    external: true

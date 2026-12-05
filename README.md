@@ -25,6 +25,7 @@ Available stacks are not a list of services deployed by any particular operator.
 | [calibre](calibre/) | Calibre-Web ebook library | [Compose](calibre/docker-compose.yml) |
 | [chevereto](chevereto/) | Image hosting | [Compose](chevereto/docker-compose.yml) |
 | [cloudflared](cloudflared/README.md) | Cloudflare Tunnel connector | [Compose](cloudflared/docker-compose.yml) |
+| [copyparty](copyparty/README.md) | Browser uploads and file moves for a music inbox | [Compose](copyparty/docker-compose.yml) |
 | [ddns](ddns/) | Dynamic DNS updater | [Compose](ddns/docker-compose.yml) |
 | [feishin](feishin/README.md) | Browser music client | [Compose](feishin/docker-compose.yml) |
 | [frankmd](frankmd/) | Markdown editor | [Compose](frankmd/docker-compose.yml) |
@@ -39,12 +40,12 @@ Available stacks are not a list of services deployed by any particular operator.
 | [nextcloud](nextcloud/) | File sync and collaboration | [Compose](nextcloud/docker-compose.yml) |
 | [ollama](ollama/) | Local model inference | [Compose](ollama/docker-compose.yml) |
 | [open-webui](open-webui/) | Browser interface for AI backends | [Compose](open-webui/docker-compose.yml) |
-| [picard](picard/README.md) | MusicBrainz Picard browser desktop | [Compose](picard/docker-compose.yml) |
 | [portainer](portainer/) | Container management | [Compose](portainer/docker-compose.yml) |
 | [portainer-edge-agent](portainer-edge-agent/) | Portainer edge agent | [Compose](portainer-edge-agent/docker-compose.yml) |
 | [qbittorrent](qbittorrent/README.md) | Torrent client | [Compose](qbittorrent/docker-compose.yml) |
 | [searxng](searxng/) | Metasearch engine | [Compose](searxng/docker-compose.yml) |
 | [strata](strata/README.md) | Source-built Qwen model inference | [Compose](strata/docker-compose.yml) |
+| [tagr](tagr/README.md) | Browser-based music tag editor | [Compose](tagr/docker-compose.yml) |
 | [traefik](traefik/README.md) | Reverse proxy and TLS | [Compose](traefik/docker-compose.yml) |
 | [tts-chatterbox](tts-chatterbox/README.md) | Multilingual ROCm speech API | [Compose](tts-chatterbox/docker-compose.yml) |
 | [tts-cosyvoice](tts-cosyvoice/README.md) | CosyVoice3 private ROCm speech API | [Compose](tts-cosyvoice/docker-compose.yml) |

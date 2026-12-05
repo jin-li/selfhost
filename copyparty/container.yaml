@@ -1,0 +1,60 @@
+schema: 1
+service: copyparty
+projectName: copyparty
+compose:
+  root: selfhost/copyparty
+  base:
+    - docker-compose.yml
+  hostOverlay: local/{host}/copyparty/compose.{host}.yaml
+environment:
+  INBOX_DIR:
+    source: host.services.copyparty.inboxPath
+    required: true
+    type: string
+    secret: false
+  LIBRARY_DIR:
+    source: host.services.copyparty.libraryPath
+    required: true
+    type: string
+    secret: false
+  PUID:
+    source: host.services.copyparty.puid
+    optional: true
+    default: 1000
+    type: integer
+    secret: false
+  PGID:
+    source: host.services.copyparty.pgid
+    optional: true
+    default: 1000
+    type: integer
+    secret: false
+  TZ:
+    source: host.timezone
+    required: true
+    type: string
+    secret: false
+files: {}
+networks:
+  required:
+    - traefik-net
+data:
+  declarations:
+    - name: copyparty-inbox
+      source: host.services.copyparty.inboxPath
+      containerPath: /w/inbox
+      backupNotes: Uploads waiting for tagging; copy after uploads finish. Partial uploads are hidden .PARTIAL files.
+    - name: copyparty-library
+      source: host.services.copyparty.libraryPath
+      containerPath: /w/library
+      backupNotes: Writable music library (no deletion through copyparty); back it up with the music server's library.
+validation:
+  healthChecks:
+    - name: copyparty-web
+      command: ["wget", "--spider", "-q", "http://127.0.0.1:3923/?reset=/._"]
+placement:
+  allowedHosts:
+    - "*"
+  mode: singleton
+autostart: true
+compatibilityPaths: []

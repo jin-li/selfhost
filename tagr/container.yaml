@@ -1,0 +1,81 @@
+schema: 1
+service: tagr
+projectName: tagr
+compose:
+  root: selfhost/tagr
+  base:
+    - docker-compose.yml
+  hostOverlay: null
+environment:
+  INBOX_DIR:
+    source: host.services.tagr.inboxPath
+    required: true
+    type: string
+    secret: false
+  AUTH_URL:
+    source: host.services.tagr.publicUrl
+    required: true
+    type: string
+    secret: false
+  AUTH_USER:
+    source: host.services.tagr.adminUser
+    required: true
+    type: string
+    secret: false
+  AUTH_PASSWORD:
+    source:
+      scope: host-service
+      path: env.yaml
+      key: AUTH_PASSWORD
+      format: yaml
+    required: true
+    type: string
+    secret: true
+  AUTH_SECRET:
+    source:
+      scope: host-service
+      path: env.yaml
+      key: AUTH_SECRET
+      format: yaml
+    required: true
+    type: string
+    secret: true
+  PUID:
+    source: host.services.tagr.puid
+    optional: true
+    default: 1000
+    type: integer
+    secret: false
+  PGID:
+    source: host.services.tagr.pgid
+    optional: true
+    default: 1000
+    type: integer
+    secret: false
+  TZ:
+    source: host.timezone
+    required: true
+    type: string
+    secret: false
+files: {}
+networks:
+  required:
+    - traefik-net
+data:
+  declarations:
+    - name: tagr-inbox
+      source: host.services.tagr.inboxPath
+      containerPath: /music/inbox
+      backupNotes: Files being tagged; Tagr rewrites tags in place. The tagr_data named volume holds only its SQLite index and edit history.
+validation:
+  healthChecks:
+    - name: tagr-login
+      http:
+        url: http://127.0.0.1:3000/login
+        expectedStatuses: [200]
+placement:
+  allowedHosts:
+    - "*"
+  mode: singleton
+autostart: true
+compatibilityPaths: []
