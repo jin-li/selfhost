@@ -6,8 +6,13 @@ services:
     environment:
       ND_DATAFOLDER: /data
       ND_LOGLEVEL: info
-      ND_MUSICFOLDER: /music
-      ND_SCANSCHEDULE: 1h
+      # Navidrome's default library, inside the /music mount. Pointing it at a
+      # subfolder such as /music/songs lets sibling subfolders become extra
+      # libraries (Settings > Libraries); libraries must not overlap.
+      ND_MUSICFOLDER: ${MUSIC_FOLDER:-/music}
+      # Hourly fallback for the file watcher. Current Navidrome ignores the old
+      # ND_SCANSCHEDULE name, which left the periodic scan disabled.
+      ND_SCANNER_SCHEDULE: "@every 1h"
       ND_SESSIONTIMEOUT: 24h
       TZ: ${TZ}
     volumes:

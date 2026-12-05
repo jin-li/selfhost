@@ -16,6 +16,12 @@ environment:
     required: true
     type: string
     secret: false
+  MUSIC_FOLDER:
+    source: host.services.navidrome.defaultLibraryPath
+    optional: true
+    default: /music
+    type: string
+    secret: false
   TZ:
     source: host.timezone
     required: true
