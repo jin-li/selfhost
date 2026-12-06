@@ -27,7 +27,7 @@ validation:
     - name: portainer-version
       command: ["/portainer", "--version"]
 placement:
-  allowedHosts: [550w, halo, surf, t460s]
+  allowedHosts: ["*"]
   mode: singleton
 autostart: false
 compatibilityPaths: []
