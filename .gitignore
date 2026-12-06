@@ -7,4 +7,9 @@ users.yml
 dynamic/
 data/
 .vscode/
-*bak__pycache__/
+*bak
+__pycache__/
+
+# Authelia configuration and user database contain secrets; keep only examples.
+authelia/config/*
+!authelia/config/*.example.yml
