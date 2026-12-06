@@ -1,0 +1,11 @@
+# Copy to config.yaml and list the models to expose. The proxy forwards each
+# model_name to the backend named in litellm_params.
+model_list:
+  - model_name: llama3.2
+    litellm_params:
+      model: ollama/llama3.2
+      api_base: http://ollama:11434
+
+general_settings:
+  # Read the key from the environment rather than storing it in this file.
+  master_key: os.environ/LITELLM_MASTER_KEY

@@ -37,6 +37,7 @@ not a list of services deployed by any particular operator.
 | [immich](immich/README.md) | Photo and video library | [Compose](immich/docker-compose.yml) |
 | [jellyfin](jellyfin/README.md) | Media library and streaming | [Compose](jellyfin/docker-compose.yml) |
 | [label-studio](label-studio/README.md) | Data labeling with PostgreSQL | [Compose](label-studio/docker-compose.yml) |
+| [litellm](litellm/README.md) | Key-protected OpenAI-compatible model proxy | [Compose](litellm/docker-compose.yml) |
 | [navidrome](navidrome/README.md) | Music library server | [Compose](navidrome/docker-compose.yml) |
 | [netbird](netbird/README.md) | WireGuard mesh VPN control server and dashboard | [Compose](netbird/docker-compose.yml) |
 | [nextcloud](nextcloud/README.md) | File sync and collaboration | [Compose](nextcloud/docker-compose.yml) |

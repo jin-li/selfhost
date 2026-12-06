@@ -1,0 +1,19 @@
+services:
+  litellm:
+    image: ghcr.io/berriai/litellm:v1.111.1
+    container_name: litellm
+    command: ["--config", "/app/config.yaml"]
+    environment:
+      - LITELLM_MASTER_KEY=${LITELLM_MASTER_KEY}
+      - TZ=${TZ:-UTC}
+    volumes:
+      - ./config.yaml:/app/config.yaml:ro
+    restart: unless-stopped
+    labels:
+      - wud.tag.include=^v\d+\.\d+\.\d+$$
+    networks:
+      - traefik-net
+
+networks:
+  traefik-net:
+    external: true

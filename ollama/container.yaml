@@ -1,0 +1,48 @@
+schema: 1
+service: ollama
+projectName: ollama
+compose:
+  root: selfhost/ollama
+  base:
+    - docker-compose.yml
+  hostOverlay: local/{host}/ollama/compose.{host}.yaml
+environment:
+  OLLAMA_DATA_DIR:
+    source: host.services.ollama.dataPath
+    required: true
+    type: string
+    secret: false
+  HUGGINGFACE_DOWNLOAD_DIR:
+    source: host.services.ollama.huggingfacePath
+    required: true
+    type: string
+    secret: false
+  TZ:
+    source: host.timezone
+    required: true
+    type: string
+    secret: false
+files: {}
+networks:
+  required:
+    - traefik-net
+data:
+  declarations:
+    - name: ollama-data
+      source: host.services.ollama.dataPath
+      containerPath: /root/.ollama
+      backupNotes: Stop Ollama before copying. Models can be pulled again, but the identity key and locally created models cannot.
+    - name: huggingface-downloads
+      source: host.services.ollama.huggingfacePath
+      containerPath: /root/.huggingface
+      backupNotes: Downloaded source weights for model imports; they can be fetched again.
+validation:
+  healthChecks:
+    - name: ollama-models
+      command: ["ollama", "list"]
+placement:
+  allowedHosts: ["*"]
+  mode: singleton
+autostart: false
+compatibilityPaths:
+  - selfhost/ollama/.env

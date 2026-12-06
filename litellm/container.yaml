@@ -1,0 +1,40 @@
+schema: 1
+service: litellm
+projectName: litellm
+compose:
+  root: selfhost/litellm
+  base:
+    - docker-compose.yml
+  hostOverlay: local/{host}/litellm/compose.{host}.yaml
+environment:
+  LITELLM_MASTER_KEY:
+    source:
+      scope: host-service
+      path: env.yaml
+      key: LITELLM_MASTER_KEY
+      format: yaml
+    required: true
+    type: string
+    secret: true
+  TZ:
+    source: host.timezone
+    required: true
+    type: string
+    secret: false
+files: {}
+networks:
+  required:
+    - traefik-net
+data:
+  declarations: []
+validation:
+  healthChecks:
+    - name: litellm-version
+      command: ["litellm", "--version"]
+placement:
+  allowedHosts: ["*"]
+  mode: singleton
+autostart: false
+compatibilityPaths:
+  - selfhost/litellm/.env
+  - selfhost/litellm/config.yaml
