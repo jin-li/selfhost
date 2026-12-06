@@ -15,3 +15,11 @@ cloudflared is a command-line tool that allows you to run a Cloudflare tunnel lo
 ## Note
 
 - After adding a new route or service in the `config.yaml`, you need to restart the cloudflared container for the changes to take effect.
+
+## Related blog posts
+
+This post describes how this service is deployed and used. Its
+configuration may be an earlier version; the files in this directory are the
+maintained version.
+
+- [Access Personal Website from Internet (3): Using Cloudflare Tunnel for Reverse Proxy](https://blog.jinli.io/en/p/access-personal-website-from-internet-3-using-cloudflare-tunnel-for-reverse-proxy/) ([中文](https://blog.jinli.io/p/从公网访问个人网站三使用cloudflare-tunnel反向代理docker容器/))

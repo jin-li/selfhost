@@ -31,3 +31,11 @@ network so copyparty bans the real client instead of the proxy. Replace `@acct`
 (every authenticated user) with a group such as `@admins` to restrict access.
 Moves never overwrite an existing file. Uploads are chunked, so they pass
 proxies that limit request size.
+
+## Related blog posts
+
+This post describes how this service is deployed and used. Its
+configuration may be an earlier version; the files in this directory are the
+maintained version.
+
+- [Personal Music Library (2): Replacing Picard with Copyparty and Tagr](https://blog.jinli.io/en/p/personal-music-library-2-replacing-picard-with-copyparty-and-tagr/) ([中文](https://blog.jinli.io/p/个人音乐库二使用copyparty和tagr代替picard/))

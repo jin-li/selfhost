@@ -20,3 +20,11 @@ What's Up Docker (wud) is a simple and lightweight web-based dashboard to watch 
         - wud.tag.include=^\d+\.\d+\.\d+$$
         - wud.tag.transform=^(\d+\.\d+)\.\d+$$ => $$1
     ```
+
+## Related blog posts
+
+This post describes how this service is deployed and used. Its
+configuration may be an earlier version; the files in this directory are the
+maintained version.
+
+- [Container (5): Docker Best Practices Guide - Container Update Monitoring Tool WUD (What's Up Docker)](https://blog.jinli.io/en/p/container-5-docker-best-practices-guide-container-update-monitoring-tool-wud-whats-up-docker/) ([中文](https://blog.jinli.io/p/容器5docker最佳实践指南容器更新监测工具wudwhats-up-docker/))

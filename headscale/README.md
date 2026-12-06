@@ -19,7 +19,7 @@
     - If you choose not to use OIDC, copy the non-OIDC example configuration files:
 
         ```bash
-        cp .env.no-oidc.example .env
+        cp .env.example .env
         cp ./headscale/config/config.no-oidc.example.yaml ./headscale/config/config.yaml
         cp ./headplane/config/config.no-oidc.example.yaml ./headplane/config/config.yaml
         ```
@@ -31,8 +31,16 @@
     - Edit the `headscale/config/config.yaml` file to configure for Headscale. In the example setup, OIDC is enabled and Authelia is used as the authentication provider. An OIDC client must be created in Authelia for Headscale.
     - Edit the `headplane/config/config.yaml` file to configure for Headplane. In the example setup, OIDC is enabled and Authelia is used as the authentication provider. An OIDC client must be created in Authelia for Headplane.
 
-4. Build the Docker images:
+4. Start the containers:
 
     ```bash
     docker compose up -d
     ```
+
+## Related blog posts
+
+This post describes how this service is deployed and used. Its
+configuration may be an earlier version; the files in this directory are the
+maintained version.
+
+- [Virtual Private Network VPN (3): Using Headscale to Build Your Own Tailscale Server](https://blog.jinli.io/en/p/virtual-private-network-vpn-3-using-headscale-to-build-your-own-tailscale-server/) ([中文](https://blog.jinli.io/p/虚拟私有网络三使用headscale和tailscale搭建vpn/))
