@@ -6,7 +6,7 @@ services:
     ports:
       - "${BIND_ADDRESS:?private bind address required}:18006:8080"
     environment:
-      FAMILY: qwen
+      FAMILY: ${STRATA_FAMILY:-qwen}
       MODEL: ${STRATA_MODEL:-Q2_0}
       CONTEXT: ${STRATA_CONTEXT:-32768}
       VISION: 'no'

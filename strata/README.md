@@ -39,3 +39,23 @@ container's limit.
 Serves one request at a time. Switching `STRATA_MODEL` to a quant not yet
 installed re-runs setup on next start; set `REINSTALL=1` to change context/
 vision/KV for an already-installed quant.
+
+## Published images and Qwen4-35B-A3B
+
+Upstream now publishes images at `ghcr.io/niko1221/strata:<version>-<flavor>`.
+Use the `cuda13` flavor with NVIDIA driver 580 or newer and `cuda12` with
+driver 575 to 579. From 0.2.26 they also serve Qwen4-35B-A3B
+(`STRATA_FAMILY=qwen4-35b-a3b`, `STRATA_MODEL=Compact`, `Balanced`, or
+`Ultra`; Compact fits a 16 GB card). Set `STRATA_IMAGE` to the pinned tag.
+These images read the same `FAMILY`, `MODEL`, `CONTEXT`, and `VISION`
+variables, and log a warning for `HOST`, `LOW_RAM`, and `REINSTALL`, which
+they ignore. A host override should add:
+
+- `API_KEY`, which the server always requires. The manifest's optional
+  `STRATA_API_KEY` secret supplies it.
+- `shm_size: 2g` and `stop_grace_period: 120s`, so `docker stop` lets the
+  engine release its memory.
+- `HF_ENDPOINT` where huggingface.co is unreachable, for example a mirror.
+
+They keep their files under `/data/Strata-data` and `/data/state`, not in the
+older `/data/models` layout.

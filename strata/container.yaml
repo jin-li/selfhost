@@ -31,6 +31,20 @@ environment:
     required: true
     type: string
     secret: false
+  STRATA_FAMILY:
+    source: host.services.strata.family
+    required: false
+    type: string
+    secret: false
+  STRATA_API_KEY:
+    source:
+      scope: host-service
+      path: env.yaml
+      key: STRATA_API_KEY
+      format: yaml
+    required: false
+    type: string
+    secret: true
 files: {}
 networks:
   required: []
