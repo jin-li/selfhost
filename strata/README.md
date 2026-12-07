@@ -56,6 +56,11 @@ they ignore. A host override should add:
 - `shm_size: 2g` and `stop_grace_period: 120s`, so `docker stop` lets the
   engine release its memory.
 - `HF_ENDPOINT` where huggingface.co is unreachable, for example a mirror.
+- `MODEL_PATH: ${STRATA_MODEL_PATH:-}` to serve model files that are already
+  in the data volume (a folder or one `.gguf` file, as a path inside the
+  container), for example a newer quantization than the one the image pins.
+  Set `STRATA_MODEL_PATH` together with the matching family and model; empty,
+  the image downloads its own files.
 
 They keep their files under `/data/Strata-data` and `/data/state`, not in the
 older `/data/models` layout.

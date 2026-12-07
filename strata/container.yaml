@@ -36,6 +36,11 @@ environment:
     required: false
     type: string
     secret: false
+  STRATA_MODEL_PATH:
+    source: host.services.strata.modelPath
+    required: false
+    type: string
+    secret: false
   STRATA_API_KEY:
     source:
       scope: host-service
