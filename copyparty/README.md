@@ -27,7 +27,10 @@ docker compose up -d
 
 Route the proxy to `copyparty:3923`. Behind Cloudflare, also set
 `xff-hdr: cf-connecting-ip` and `rproxy: 1`, and narrow `xff-src` to the proxy
-network so copyparty bans the real client instead of the proxy. Replace `@acct`
+so copyparty bans the real client instead of the proxy. `xff-src` also decides
+who may send the identity headers: on a network shared by many containers,
+list only the proxy's own fixed address, or any container there could claim
+to be any user. Replace `@acct`
 (every authenticated user) with a group such as `@admins` to restrict access.
 Moves never overwrite an existing file. Uploads are chunked, so they pass
 proxies that limit request size.
