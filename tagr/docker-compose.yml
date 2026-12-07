@@ -1,6 +1,6 @@
 services:
   tagr:
-    image: ghcr.io/suitux/tagr:1.19.0
+    image: ghcr.io/suitux/tagr:1.20.0
     container_name: tagr
     restart: unless-stopped
     # The entrypoint starts as root to fix /data ownership, then drops to
@@ -24,6 +24,13 @@ services:
       # No daily anonymous usage report, and no npm update check at startup.
       TAGR_INSIGHTS: "false"
       NPM_CONFIG_UPDATE_NOTIFIER: "false"
+      # Optional single sign-on behind a forward-auth proxy such as Authelia:
+      # Tagr signs in the user named in AUTH_PROXY_HEADER (e.g. Remote-User),
+      # but only on connections from AUTH_PROXY_ALLOWED_IPS. Keep that list to
+      # the proxy's own address: anything else on the network could otherwise
+      # claim to be any user. Both empty (the default) keeps password login only.
+      AUTH_PROXY_HEADER: ${AUTH_PROXY_HEADER:-}
+      AUTH_PROXY_ALLOWED_IPS: ${AUTH_PROXY_ALLOWED_IPS:-}
     volumes:
       - data:/data
       - ${INBOX_DIR:-./inbox}:/music/inbox

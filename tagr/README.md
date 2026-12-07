@@ -26,6 +26,17 @@ The image entrypoint starts as root to set `/data` ownership, then drops to
 group is used rather than `PGID`, so files Tagr creates get group 1000; edited
 files keep their owner and group. Tagr does not rename `.lrc` sidecar files.
 
+Behind a forward-auth proxy such as Traefik with Authelia, Tagr can sign
+people in from the proxy's `Remote-User` header instead of its own login page
+(Tagr 1.20.0 and later). Set `AUTH_PROXY_HEADER=Remote-User` and put the
+proxy's own address in `AUTH_PROXY_ALLOWED_IPS`. Tagr checks the address of
+the connection itself, but anything that connects from an allowed address can
+claim to be any user. On a network shared by many containers, give the proxy a
+fixed address on a small dedicated network and list only that address. The
+name in `AUTH_USER` signs in as admin; other names need an account under
+**Settings → Users**. Sign out at the proxy, not in Tagr. See the
+[upstream guide](https://github.com/suitux/Tagr#single-sign-on-trusted-header).
+
 ## Related blog posts
 
 This post describes how this service is deployed and used. Its

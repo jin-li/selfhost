@@ -5,7 +5,7 @@ compose:
   root: selfhost/tagr
   base:
     - docker-compose.yml
-  hostOverlay: null
+  hostOverlay: local/{host}/tagr/compose.{host}.yaml
 environment:
   INBOX_DIR:
     source: host.services.tagr.inboxPath
@@ -40,6 +40,16 @@ environment:
     required: true
     type: string
     secret: true
+  AUTH_PROXY_HEADER:
+    source: host.services.tagr.proxyAuthHeader
+    optional: true
+    type: string
+    secret: false
+  AUTH_PROXY_ALLOWED_IPS:
+    source: host.services.tagr.proxyAuthAllowedIps
+    optional: true
+    type: string
+    secret: false
   PUID:
     source: host.services.tagr.puid
     optional: true
