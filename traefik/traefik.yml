@@ -5,7 +5,9 @@ entryPoints:
     address: ":443"
     transport:
       respondingTimeouts:
-        readTimeout: 600s
+        # No limit: this timeout covers the whole request, so any other value
+        # regularly cuts long-lived streams such as NetBird's gRPC connections.
+        readTimeout: 0
         idleTimeout: 600s
 
 providers:

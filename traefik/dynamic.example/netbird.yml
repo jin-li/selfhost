@@ -7,7 +7,8 @@ http:
         - websecure
       service: netbird-dashboard
       priority: 1
-      tls: {}
+      tls:
+        certResolver: le
 
     # gRPC router for management and signal exchange
     netbird-grpc:
@@ -16,7 +17,8 @@ http:
         - websecure
       service: netbird-server-h2c
       priority: 2
-      tls: {}
+      tls:
+        certResolver: le
 
     # Backend router for relay, WebSocket, API, and OAuth2
     netbird-backend:
@@ -25,7 +27,8 @@ http:
         - websecure
       service: netbird-server
       priority: 2
-      tls: {}
+      tls:
+        certResolver: le
 
   services:
     # Dashboard service
