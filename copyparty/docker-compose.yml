@@ -16,7 +16,8 @@ services:
       PYTHONUNBUFFERED: "1"
     volumes:
       - ./cfg:/cfg:ro
-      - state:/state
+      # A host folder if STATE_DIR is set, otherwise the named volume below.
+      - ${STATE_DIR:-state}:/state
       - ${INBOX_DIR:-./inbox}:/w/inbox
       - ${LIBRARY_DIR:-./library}:/w/library
     networks:

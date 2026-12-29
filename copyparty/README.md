@@ -15,7 +15,7 @@ middleware fails closed. Do not publish the container port.
 | --- | --- |
 | `/w/inbox` from `INBOX_DIR` | Upload, browse, move out, delete |
 | `/w/library` from `LIBRARY_DIR` | Upload, move in and out; no deletion |
-| `state` volume at `/state` | Rebuildable file index, thumbnails, session data |
+| `/state` from `STATE_DIR`, or the `state` volume if unset | Rebuildable file index, thumbnails, session data |
 
 Copy `.env.example` to `.env`, set the two directories and the UID/GID that
 owns them, create the external `traefik-net` network, and start:

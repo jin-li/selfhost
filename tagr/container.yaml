@@ -7,6 +7,11 @@ compose:
     - docker-compose.yml
   hostOverlay: local/{host}/tagr/compose.{host}.yaml
 environment:
+  DATA_DIR:
+    source: host.services.tagr.dataPath
+    optional: true
+    type: string
+    secret: false
   INBOX_DIR:
     source: host.services.tagr.inboxPath
     required: true
@@ -76,7 +81,7 @@ data:
     - name: tagr-inbox
       source: host.services.tagr.inboxPath
       containerPath: /music/inbox
-      backupNotes: Files being tagged; Tagr rewrites tags in place. The tagr_data named volume holds only its SQLite index and edit history.
+      backupNotes: Files being tagged; Tagr rewrites tags in place. Its SQLite index and edit history are in dataPath, or in the tagr_data named volume if that is not set.
 validation:
   healthChecks:
     - name: tagr-login

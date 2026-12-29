@@ -32,7 +32,8 @@ services:
       AUTH_PROXY_HEADER: ${AUTH_PROXY_HEADER:-}
       AUTH_PROXY_ALLOWED_IPS: ${AUTH_PROXY_ALLOWED_IPS:-}
     volumes:
-      - data:/data
+      # A host folder if DATA_DIR is set, otherwise the named volume below.
+      - ${DATA_DIR:-data}:/data
       - ${INBOX_DIR:-./inbox}:/music/inbox
     networks:
       traefik-net:

@@ -17,6 +17,11 @@ environment:
     required: true
     type: string
     secret: false
+  STATE_DIR:
+    source: host.services.copyparty.statePath
+    optional: true
+    type: string
+    secret: false
   PUID:
     source: host.services.copyparty.puid
     optional: true

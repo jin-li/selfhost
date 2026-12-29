@@ -17,9 +17,10 @@ docker compose up -d
 Route the reverse proxy to `tagr:3000`, log in, and start a scan. Tags are
 written into the files in place. `MUSIC_FOLDERS=/music/inbox` restricts
 scanning to the mount, so deleted songs go to `__tagr_trash__` inside the same
-bind mount instead of the container's filesystem. The `data` volume holds
-only Tagr's SQLite index and edit history; the files remain the source of
-truth. The anonymous usage report and npm's update check are disabled.
+bind mount instead of the container's filesystem. `/data` holds only Tagr's
+SQLite index and edit history; the files remain the source of truth. It is a
+Docker volume unless `DATA_DIR` names a folder, which is easier to back up. To
+switch, stop the stack and copy the volume's contents first. The anonymous usage report and npm's update check are disabled.
 
 The image entrypoint starts as root to set `/data` ownership, then drops to
 `PUID`. If `PUID` already exists in the image (UID 1000 does), that user's own
