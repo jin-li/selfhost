@@ -15,7 +15,7 @@
 
 services:
   frankmd:
-    image: akitaonrails/frankmd:1.16.0
+    image: akitaonrails/frankmd:1.16.2
     # Or build locally:
     # build: .
     container_name: frankmd

@@ -20,7 +20,7 @@ services:
       - wud.watch=false
   
   app:
-    image: nextcloud:34.0.6
+    image: nextcloud:34.0.7
     container_name: nextcloud
     networks:
       - nextcloud_network
@@ -47,7 +47,7 @@ services:
   # Runs Nextcloud background jobs (cron.php every 5 minutes as www-data).
   # Keep the image tag identical to the app service.
   cron:
-    image: nextcloud:34.0.6
+    image: nextcloud:34.0.7
     container_name: nextcloud-cron
     entrypoint: /cron.sh
     networks:

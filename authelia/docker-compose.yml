@@ -2,7 +2,7 @@ version: '3.8'
 
 services:
   authelia:
-    image: authelia/authelia:4.39.3
+    image: authelia/authelia:4.39.28
     container_name: authelia
     restart: always
     volumes:
