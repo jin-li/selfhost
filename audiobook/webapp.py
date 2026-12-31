@@ -170,6 +170,8 @@ class Queue:
             else: record=self.read(identity)
             if record['version']!=runner.PIPELINE_VERSION:raise ValueError('Worker version changed; start a new conversion')
             if record['status'] in ('queued','running','published'):return self.present(record)
+            if record['profile'] not in json.loads(self.profiles.read_text()):
+                raise ValueError('This profile is retired. Start a new conversion with an available profile.')
             record.update(status='queued',error='');self.save(record);return self.present(record)
 
     def pause(self, identity):
@@ -208,7 +210,7 @@ class Queue:
                     identity=record['id'];record['status']='running';record['error']='';self.save(record)
                     log=(self.root/(identity+'.log')).open('w')
                     try:
-                        self.process=subprocess.Popen([sys.executable,str(Path(__file__).resolve()),'execute',str(self.records/(identity+'.json')),str(self.state),str(self.library)],stdout=log,stderr=subprocess.STDOUT,start_new_session=True)
+                        self.process=subprocess.Popen([sys.executable,str(Path(__file__).resolve()),'execute',str(self.records/(identity+'.json')),str(self.state),str(self.library),str(self.profiles)],stdout=log,stderr=subprocess.STDOUT,start_new_session=True)
                         self.active=identity;process=self.process
                     except Exception as e:
                         record.update(status='failed',error=str(e));self.save(record);log.close();continue
@@ -305,7 +307,7 @@ if __name__=='__main__':
         if not source.exists():source=Path(r['source'])
         cover=Path(sys.argv[3])/r['id']/'cover-upload.jpg' if r.get('cover_uploaded') else None
         if cover is not None and not cover.is_file():raise RuntimeError('Uploaded cover is missing; restore the job state before resuming')
-        identity=runner.convert(source,r['profile'],Path('/config/profiles.json'),Path(sys.argv[3]),Path(sys.argv[4]),r['language'],r['settings'],cover)
+        identity=runner.convert(source,r['profile'],Path(sys.argv[5]),Path(sys.argv[3]),Path(sys.argv[4]),r['language'],r['settings'],cover)
         if identity!=r['id']:raise RuntimeError('Job identity changed')
     else:
         from waitress import serve

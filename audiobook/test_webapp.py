@@ -209,3 +209,15 @@ def test_cover_preview_missing_asset(queue):
     assert response.status_code==200 and response.json=={'cover':None}
     assert webapp.runner.load_epub(source)[2] is None
     assert webapp.runner.sha_file(source)==before and not list(queue.records.glob('*.json'))
+
+
+def test_retired_profile_cannot_resume_cached_settings(queue):
+    job=queue.submit(1,'fast','en')
+    queue.pause(job['id'])
+    queue.profiles.write_text('{}')
+    with pytest.raises(ValueError,match='retired'):
+        queue.resume(job['id'])
+    assert queue.read(job['id'])['status']=='paused'
+    with pytest.raises(ValueError,match='unavailable'):
+        webapp.runner.convert(queue.books/'Author/book.epub','fast',queue.profiles,
+                              queue.state,queue.library,'en',queue.read(job['id'])['settings'])

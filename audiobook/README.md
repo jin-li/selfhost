@@ -1,6 +1,8 @@
 # Explicit local audiobook jobs
 
-Build with `docker compose build audiobook web`, start the CPU TTS service with
+With a separate speech server, configure its profile and run `docker compose up -d --build web`.
+Only the web service starts by default. The optional CPU server starts when
+explicitly selected or with `--profile kokoro`. To try the CPU example, build with `docker compose build audiobook web`, start the CPU TTS service with
 `docker compose up -d kokoro`, and select one EPUB:
 
 ```sh
@@ -32,6 +34,10 @@ streaming WAV output can contain multiple WAV headers, and its non-streaming
 path fails. Other servers default to complete WAV (`stream: false`). The worker
 rejects inconsistent RIFF lengths before decoding. Requests to the same backend
 are serialized across local jobs.
+
+With one profile, the CLI selects it automatically. With multiple profiles it
+defaults to `normal`; use `--profile NAME` to select another. Removing a profile
+prevents resuming its saved jobs. Published files remain playable.
 
 Other profiles point to private OpenAI-compatible `/v1/audio/speech` servers.
 They can configure `language_map` and `voices_by_language`. `--language` defaults
@@ -97,7 +103,7 @@ reverse proxy that supplies `Remote-User`, strips the path prefix, and redirects
 the prefix without a trailing slash to its slash form. It fails closed without
 the authentication header, uses CSRF tokens and same-origin POST checks, and
 publishes no host port. Internal trusted Docker clients are part of this trust
-boundary. Start with `docker compose up -d web kokoro`.
+boundary. Start with `docker compose up -d web`.
 
 The CLI service has the `cli` Compose profile, preventing automatic conversion
 when the stack starts. Explicit `docker compose run --rm audiobook ...` still

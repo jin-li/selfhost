@@ -419,9 +419,13 @@ def job_identity(source_hash: str, config: dict, language: str, cover_hash: str 
 
 
 def convert(source: Path, profile_name: str, profiles: Path, state: Path, library: Path, language="en", profile_override=None, cover_override: Path | None = None) -> str:
-    cfgs = json.loads(profiles.read_text()) if profile_override is None else {}
+    cfgs = json.loads(profiles.read_text())
+    if profile_name is None:
+        profile_name = next(iter(cfgs)) if len(cfgs) == 1 else "normal"
+    if profile_name not in cfgs:
+        raise ValueError(f"Profile {profile_name!r} is unavailable. Choose an enabled profile for a new conversion.")
     if language == "auto": language = language_for_epub(source)
-    config = effective_profile(profile_override if profile_override is not None else (cfgs[profile_name] if profile_name in cfgs else (_ for _ in ()).throw(ValueError("unknown profile"))), language)
+    config = effective_profile(profile_override if profile_override is not None else cfgs[profile_name], language)
     source_hash = sha_file(source)
     cover_hash = sha_file(cover_override) if cover_override is not None else ""
     identity = job_identity(source_hash, config, language, cover_hash)
@@ -584,7 +588,7 @@ def convert(source: Path, profile_name: str, profiles: Path, state: Path, librar
 
 def main():
     p = argparse.ArgumentParser(); sub = p.add_subparsers(dest="cmd", required=True)
-    c = sub.add_parser("convert"); c.add_argument("path", type=Path); c.add_argument("--profile", default="normal"); c.add_argument("--language", default="auto"); c.add_argument("--profiles", type=Path, default=Path("/config/profiles.json")); c.add_argument("--state", type=Path, default=Path("/state")); c.add_argument("--library", type=Path, default=Path("/library"))
+    c = sub.add_parser("convert"); c.add_argument("path", type=Path); c.add_argument("--profile", help="Defaults to the sole configured profile, otherwise normal"); c.add_argument("--language", default="auto"); c.add_argument("--profiles", type=Path, default=Path("/config/profiles.json")); c.add_argument("--state", type=Path, default=Path("/state")); c.add_argument("--library", type=Path, default=Path("/library"))
     s = sub.add_parser("status"); s.add_argument("job"); s.add_argument("--state", type=Path, default=Path("/state"))
     r = sub.add_parser("resume"); r.add_argument("job"); r.add_argument("--profiles", type=Path, default=Path("/config/profiles.json")); r.add_argument("--state", type=Path, default=Path("/state")); r.add_argument("--library", type=Path, default=Path("/library"))
     a = p.parse_args()

@@ -2,7 +2,7 @@ services:
   audiobook:
     profiles: [cli]
     build: .
-    image: local/audiobook:20261003-coverpreview1
+    image: local/audiobook:20261231-profiles2
     user: "${UID:-1000}:${GID:-100}"
     volumes:
       - ${CALIBRE_LIBRARY}:/books:ro
@@ -18,7 +18,7 @@ services:
     tmpfs: [/tmp:size=512m]
   web:
     build: .
-    image: local/audiobook:20261003-coverpreview1
+    image: local/audiobook:20261231-profiles2
     container_name: audiobook-web
     restart: unless-stopped
     init: true
@@ -50,6 +50,7 @@ services:
       driver: json-file
       options: {max-size: 10m, max-file: '3'}
   kokoro:
+    profiles: [kokoro]
     image: ghcr.io/remsky/kokoro-fastapi-cpu:v0.2.2@sha256:9f68713fb42c9ef31c876eb57150f7e7be37855c3ccdda7287dc8b7376525142
     # Use the image's installed environment; upstream uv run rebuilds at startup.
     command: [/app/.venv/bin/python, -m, uvicorn, api.src.main:app, --host, 0.0.0.0, --port, '8880']
