@@ -38,6 +38,7 @@ not a list of services deployed by any particular operator.
 | [jellyfin](jellyfin/README.md) | Media library and streaming | [Compose](jellyfin/docker-compose.yml) |
 | [label-studio](label-studio/README.md) | Data labeling with PostgreSQL | [Compose](label-studio/docker-compose.yml) |
 | [litellm](litellm/README.md) | Key-protected OpenAI-compatible model proxy | [Compose](litellm/docker-compose.yml) |
+| [model-swap](model-swap/README.md) | One GPU shared by several model servers on request | [Compose](model-swap/docker-compose.yml) |
 | [navidrome](navidrome/README.md) | Music library server | [Compose](navidrome/docker-compose.yml) |
 | [netbird](netbird/README.md) | WireGuard mesh VPN control server and dashboard | [Compose](netbird/docker-compose.yml) |
 | [nextcloud](nextcloud/README.md) | File sync and collaboration | [Compose](nextcloud/docker-compose.yml) |
@@ -48,6 +49,7 @@ not a list of services deployed by any particular operator.
 | [qbittorrent](qbittorrent/README.md) | Torrent client | [Compose](qbittorrent/docker-compose.yml) |
 | [searxng](searxng/README.md) | Metasearch engine | [Compose](searxng/docker-compose.yml) |
 | [strata](strata/README.md) | Source-built Qwen model inference | [Compose](strata/docker-compose.yml) |
+| [strata-qwen4](strata-qwen4/README.md) | Qwen4-35B-A3B for model-swap | [Compose](strata-qwen4/docker-compose.yml) |
 | [tagr](tagr/README.md) | Browser-based music tag editor | [Compose](tagr/docker-compose.yml) |
 | [traefik](traefik/README.md) | Reverse proxy and TLS | [Compose](traefik/docker-compose.yml) |
 | [tts-chatterbox](tts-chatterbox/README.md) | Multilingual ROCm speech API | [Compose](tts-chatterbox/docker-compose.yml) |

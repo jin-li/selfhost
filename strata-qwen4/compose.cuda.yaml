@@ -1,0 +1,3 @@
+services:
+  strata-qwen4:
+    gpus: all

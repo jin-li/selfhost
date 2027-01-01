@@ -1,0 +1,95 @@
+#!/bin/sh
+# gpu-model PORT HOST:PORT [SERVER...]
+#
+# SERVER... is every server sharing the GPU, as HOST:PORT; its own may be among
+# them. Add "!" to one that loads its model when its container starts: while it
+# does not answer yet, it is about to take the GPU and is waited for.
+#
+# The command llama-swap runs for one model. The model server itself is another
+# container that is always running and answers POST /load and POST /unload, so the
+# proxy needs no access to Docker. This script
+#   1. unloads every other server, whoever loaded its model,
+#   2. loads its own server's model,
+#   3. only then opens PORT and forwards it, which is how llama-swap sees "ready",
+#   4. unloads the model again when llama-swap stops it (SIGTERM).
+set -u
+port=$1
+target=$2
+shift 2
+forward=""
+body=$(mktemp)
+
+say() { echo "[gpu-model $target] $*"; }
+now() { date +%s; }
+
+post() { # post HOST:PORT/path SECONDS -> prints the HTTP code, returns curl's status
+  : >"$body"
+  curl -s -o "$body" -w '%{http_code}' --connect-timeout 5 --max-time "$2" \
+    -X POST -H 'Content-Type: application/json' -d '{}' "http://$1"
+}
+
+refused() { # refused CURL:HTTP - an answer that will be the same next time
+  case "$1" in 0:408|0:409|0:429) return 1 ;; 0:4*) return 0 ;; *) return 1 ;; esac
+}
+
+holds_model() {
+  curl -s --connect-timeout 2 --max-time 5 "http://$1/health" |
+    grep -qE '"(loaded|model_ready)": *true'
+}
+
+unload() { # unload HOST:PORT [!] - a server that is down holds nothing; a busy one (409) is waited for
+  end=$(($(now) + 120))
+  while :; do
+    code=$(post "$1/unload" 60)
+    rc=$?
+    case "$rc:$code" in
+      0:200) break ;;
+      6:*) return 0 ;;
+      7:*) [ "${2:-}" = "!" ] || return 0 ;;
+    esac
+    if refused "$rc:$code" || [ "$(now)" -ge "$end" ]; then
+      say "$1 did not unload (curl $rc, HTTP $code): $(head -c 300 "$body")"
+      return 1
+    fi
+    sleep 1
+  done
+  while holds_model "$1" && [ "$(now)" -lt "$end" ]; do sleep 0.2; done
+}
+
+load() {
+  end=$(($(now) + 120))
+  while :; do
+    code=$(post "$target/load" 600)
+    rc=$?
+    [ "$rc:$code" = 0:200 ] && return 0
+    # curl 6: no such host, so its container is not running
+    if [ "$rc" = 6 ] || refused "$rc:$code" || [ "$(now)" -ge "$end" ]; then
+      say "could not load (curl $rc, HTTP $code): $(head -c 300 "$body")"
+      return 1
+    fi
+    sleep 2
+  done
+}
+
+stop() {
+  trap '' TERM INT
+  [ -n "$forward" ] && kill "$forward" 2>/dev/null
+  unload "$target" && say "unloaded"
+  rm -f "$body"
+  exit 0
+}
+trap stop TERM INT
+
+started=$(now)
+for server; do
+  host=${server%!}
+  [ "$host" = "$target" ] || unload "$host" "${server#"$host"}"
+done
+load || exit 1
+say "loaded in $(($(now) - started)) s"
+
+socat -d0 "TCP-LISTEN:$port,bind=127.0.0.1,reuseaddr,fork,nodelay" "TCP:$target,nodelay,keepalive" &
+forward=$!
+wait "$forward"
+say "the forwarder ended unexpectedly"
+exit 1

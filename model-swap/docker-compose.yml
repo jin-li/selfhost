@@ -1,0 +1,29 @@
+services:
+  model-swap:
+    image: ${MODEL_SWAP_IMAGE:?model swap image required}
+    container_name: model-swap
+    restart: unless-stopped
+    init: true
+    read_only: true
+    tmpfs: [/tmp]
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    # Stopping the proxy unloads the model it had loaded.
+    stop_grace_period: 150s
+    ports:
+      - "${BIND_ADDRESS:?private bind address required}:18006:8080"
+    volumes:
+      - ./config.yaml:/etc/llama-swap/config.yaml:ro
+    networks: [gpu-models]
+    healthcheck:
+      test: [CMD, curl, -fsS, -o, /dev/null, http://127.0.0.1:8080/health]
+      interval: 60s
+      timeout: 5s
+      retries: 3
+    logging:
+      driver: json-file
+      options: {max-size: 10m, max-file: '3'}
+
+networks:
+  gpu-models:
+    external: true

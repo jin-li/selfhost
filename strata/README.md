@@ -36,6 +36,9 @@ added to the compose file, `LOW_RAM` must be set explicitly (`on`), since the
 auto-detection would otherwise read the host's uncapped total instead of the
 container's limit.
 
+To share the GPU between this and other models on request, put
+[model-swap](../model-swap/README.md) in front.
+
 Serves one request at a time. Switching `STRATA_MODEL` to a quant not yet
 installed re-runs setup on next start; set `REINSTALL=1` to change context/
 vision/KV for an already-installed quant.

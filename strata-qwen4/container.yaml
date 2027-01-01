@@ -1,0 +1,43 @@
+schema: 1
+service: strata-qwen4
+projectName: strata-qwen4
+compose:
+  root: selfhost/strata-qwen4
+  base: [docker-compose.yml]
+  hostOverlay: local/{host}/strata-qwen4/compose.{host}.yaml
+environment:
+  DATA_DIR:
+    source: host.services.strata-qwen4.dataPath
+    required: true
+    type: string
+    secret: false
+  STRATA_IMAGE:
+    source: host.services.strata-qwen4.image
+    required: true
+    type: string
+    secret: false
+  STRATA_MODEL:
+    source: host.services.strata-qwen4.model
+    required: true
+    type: string
+    secret: false
+  STRATA_CONTEXT:
+    source: host.services.strata-qwen4.context
+    required: true
+    type: string
+    secret: false
+files: {}
+networks:
+  required: [gpu-models]
+placement:
+  allowedHosts: ["*"]
+  mode: singleton
+autostart: true
+data:
+  declarations:
+    - name: models-and-state
+      source: host.services.strata-qwen4.dataPath
+      containerPath: /data
+      backupNotes: Everything is replaceable; missing model files are downloaded again at the next start.
+validation:
+  healthChecks: []

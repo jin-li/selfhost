@@ -1,0 +1,29 @@
+schema: 1
+service: model-swap
+projectName: model-swap
+compose:
+  root: selfhost/model-swap
+  base: [docker-compose.yml]
+  hostOverlay: local/{host}/model-swap/compose.{host}.yaml
+environment:
+  BIND_ADDRESS:
+    source: host.services.model-swap.bindAddress
+    required: true
+    type: string
+    secret: false
+  MODEL_SWAP_IMAGE:
+    source: host.services.model-swap.image
+    required: true
+    type: string
+    secret: false
+files: {}
+networks:
+  required: [gpu-models]
+placement:
+  allowedHosts: ["*"]
+  mode: singleton
+autostart: true
+data:
+  declarations: []
+validation:
+  healthChecks: []

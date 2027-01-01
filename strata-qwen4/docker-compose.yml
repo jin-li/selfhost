@@ -1,0 +1,32 @@
+services:
+  strata-qwen4:
+    image: ${STRATA_IMAGE:?pinned Strata image required}
+    container_name: strata-qwen4
+    restart: unless-stopped
+    environment:
+      FAMILY: qwen4-35b-a3b
+      MODEL: ${STRATA_MODEL:-Compact}
+      CONTEXT: ${STRATA_CONTEXT:-262144}
+      VISION: 'on'
+      KV: int8
+      DRAFTING: mtp
+      PARALLEL: '1'
+      TUNE: skip
+      # No published port: only containers on gpu-models can reach it.
+      API_KEY: none
+      STRATA_ALLOWED_HOSTS: strata-qwen4
+    volumes:
+      - ${DATA_DIR}:/data
+      # Start without loading the model, and unload it after 10 idle minutes.
+      - ./run-defaults.json:/data/config/strata/run-defaults.json:ro
+    networks: [gpu-models]
+    shm_size: 2g
+    stop_grace_period: 120s
+    ulimits: {memlock: -1}
+    logging:
+      driver: json-file
+      options: {max-size: 10m, max-file: '3'}
+
+networks:
+  gpu-models:
+    external: true

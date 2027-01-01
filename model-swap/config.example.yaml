@@ -1,0 +1,27 @@
+# Copy to config.yaml. Every llama-swap setting: docs/config.example.yaml in
+# https://github.com/mostlygeek/llama-swap
+healthCheckTimeout: 420   # unloading another model, then loading this one
+globalTTL: 600            # unload after 10 idle minutes
+unloadTimeout: 150
+logToStdout: "proxy,upstream"
+
+# This example has no API key, so it keeps no conversations in memory for the web
+# page to show, and lets no other website use the models through a LAN browser.
+captureBuffer: 0
+helpagent: {disable: true}
+security:
+  cors:
+    allowedOrigins: ["http://192.0.2.10:18006"]   # this proxy's own address
+
+macros:
+  # Every server sharing the GPU; "!" marks one that loads when its container starts.
+  servers: "strata:8080! strata-qwen4:8080 tts-qwen:8001"
+
+models:
+  "qwen3.8-flash-next-q2_0":
+    cmd: gpu-model ${PORT} strata:8080 ${servers}
+  "qwen4-35b-a3b-compact":
+    cmd: gpu-model ${PORT} strata-qwen4:8080 ${servers}
+  "qwen3-tts":
+    aliases: ["Qwen/Qwen3-TTS-12Hz-1.7B-Base"]
+    cmd: gpu-model ${PORT} tts-qwen:8001 ${servers}
