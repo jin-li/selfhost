@@ -41,7 +41,7 @@ unchanged. Verify real CUDA synthesis before using a newly built image.
 drift, same convention as `tts-chatterbox/patch_engine.py`) adding lazy start,
 idle-unload, and a free-VRAM gate — the same cooperative-sharing model Strata
 uses, so this can coexist with Strata on one GPU instead of needing it stopped.
-Image tag `local/tts-qwen:2cec3c5f-cu128-sdpa-ondemand1` (or later). Off by
+Image tag `local/tts-qwen:2cec3c5f-cu128-sdpa-ondemand2` (or later). Off by
 default; enable via env vars (see `.env.example`):
 
 ```sh
@@ -54,5 +54,14 @@ With this on, the healthcheck no longer requires `model_ready` — idle-unloaded
 is a legitimate healthy state, not a failure. Rebuild with:
 
 ```sh
-docker build --network host -t local/tts-qwen:2cec3c5f-cu128-sdpa-ondemand1 .
+docker build --network host -t local/tts-qwen:2cec3c5f-cu128-sdpa-ondemand2 .
 ```
+
+From `-ondemand2` on, unloading replaces the server process, so all GPU memory
+comes back. `-ondemand1` kept about 600 MiB after its first use. The server also
+answers two calls that let [model-swap](../model-swap/README.md) hand the GPU from
+one server to the next:
+
+- `POST /load` answers once the model is loaded.
+- `POST /unload` answers 200 and frees the GPU, or 409 while a request is running.
+  The server answers again after about a second.
